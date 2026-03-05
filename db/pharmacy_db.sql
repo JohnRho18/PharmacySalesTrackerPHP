@@ -1,24 +1,26 @@
-CREATE DATABASE IF NOT EXISTS pharmacy_db;
-USE pharmacy_db;
+CREATE DATABASE IF NOT EXISTS pst_db;
+USE pst_db;
 
-CREATE TABLE IF NOT EXISTS users (
+CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50) NOT NULL,
     password VARCHAR(255) NOT NULL,
-    role ENUM('admin', 'user') DEFAULT 'user'
+    role ENUM('admin', 'user') NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS medicines (
+CREATE TABLE medicines (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
-    price DECIMAL(10, 2) NOT NULL,
-    stock INT NOT NULL
+    price DECIMAL(10,2) NOT NULL,
+    stock INT NOT NULL,
+    expiry_date DATE NOT NULL
 );
 
-INSERT INTO users (username, password, role) VALUES 
-('admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin'),
-('staff1', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'user');
-
-INSERT INTO medicines (name, price, stock) VALUES 
-('Paracetamol', 5.00, 100),
-('Amoxicillin', 12.50, 50);
+CREATE TABLE sales (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    medicine_name VARCHAR(100) NOT NULL,
+    price_each DECIMAL(10,2) NOT NULL,
+    amount_paid DECIMAL(10,2) NOT NULL,
+    change_given DECIMAL(10,2) NOT NULL,
+    sale_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
